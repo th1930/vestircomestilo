@@ -16,15 +16,6 @@ const PRODUTOS = {
         cores: ["Preto", "Branco", "Bege"]
     },
 
-    jaqueta: {
-        nome: "Jaqueta Premium",
-        preco: 189.9,
-        descricao: "Jaqueta moderna para completar seu estilo.",
-        imagem: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800",
-        tamanhos: ["P", "M", "G", "GG"],
-        cores: ["Preto", "Bege"]
-    },
-
     calca: {
         nome: "Calça Jeans",
         preco: 149.9,
@@ -38,7 +29,7 @@ const PRODUTOS = {
         nome: "Moletom Canguru",
         preco: 129.9,
         descricao: "Moletom macio, ideal para os dias frios.",
-        imagem: "img/moletom.jpg",
+        imagem: "https://img.lojasrenner.com.br/item/881475241/original/3.jpg",
         tamanhos: ["M", "G", "GG"],
         cores: ["Preto", "Cinza"]
     },
