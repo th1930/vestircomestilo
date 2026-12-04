@@ -35,13 +35,13 @@ const PRODUTOS = {
     },
 
     moletom: {
-        nome: "Moletom",
-        preco: 120.90,
-        descricao: "Moletom poliéster com capuz",
-        imagem: "https://img.lojasrenner.com.br/item/881475241/original/3.jpg",
-        tamanhos:["P", "M", "G"],
-        cores: ["Preto"]
-    },
+        nome: "Moletom Canguru",
+        preco: 129.9,
+        descricao: "Moletom macio, ideal para os dias frios.",
+        imagem: "img/moletom.jpg",
+        tamanhos: ["M", "G", "GG"],
+        cores: ["Preto", "Cinza"]
+    }
 
 };
 
