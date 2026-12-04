@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Minha Loja: moda e estilo para todos os dias.">
 
     <title>Minha Loja | Moda e Estilo</title>
 
@@ -15,17 +15,17 @@
 
     <!-- CABEÇALHO -->
     <header>
-        <h1>Vestir com Estilo</h1>
+        <h1>MINHA LOJA.</h1>
 
         <nav>
-            <a href="#">Início</a>
+            <a href="index.html">Início</a>
             <a href="#categorias">Categorias</a>
             <a href="#produtos">Produtos</a>
             <a href="#sobre">Sobre</a>
         </nav>
 
-        <a href="#produtos" class="carrinho">
-            Carrinho (0)
+        <a href="carrinho.html" class="carrinho">
+            Carrinho (<span class="contador-carrinho">0</span>)
         </a>
     </header>
 
@@ -71,58 +71,12 @@
 
     </section>
 
-    <!-- PRODUTOS -->
+    <!-- PRODUTOS (preenchidos pelo js/home.js) -->
     <section id="produtos" class="secao">
 
         <h2>Produtos em destaque</h2>
 
-        
-<div class="produtos">
-
-    <!-- CAMISETA -->
-    <article class="produto">
-        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"
-             alt="Camiseta branca">
-
-        <h3>Camiseta Essential</h3>
-        <p>R$ 89,90</p>
-
-        <a class="produto-link"
-           href="produto.html?produto=camiseta">
-           Ver produto
-        </a>
-    </article>
-
-    <!-- JAQUETA -->
-    <article class="produto">
-        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600"
-             alt="Jaqueta">
-
-        <h3>Jaqueta Premium</h3>
-        <p>R$ 189,90</p>
-
-        <a class="produto-link"
-           href="produto.html?produto=jaqueta">
-           Ver produto
-        </a>
-    </article>
-
-    <!-- CALÇA -->
-    <article class="produto">
-        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600"
-             alt="Calça jeans">
-
-        <h3>Calça Jeans</h3>
-        <p>R$ 149,90</p>
-
-        <a class="produto-link"
-           href="produto.html?produto=calca">
-           Ver produto
-        </a>
-    </article>
-
-</div>
-
+        <div class="produtos" id="lista-produtos"></div>
 
     </section>
 
@@ -136,6 +90,11 @@
     <footer>
         <p>© 2026 Minha Loja. Todos os direitos reservados.</p>
     </footer>
+
+    <!-- A ordem importa: produtos, depois carrinho, depois a página -->
+    <script src="js/produtos.js"></script>
+    <script src="js/carrinho.js"></script>
+    <script src="js/home.js"></script>
 
 </body>
 </html>
