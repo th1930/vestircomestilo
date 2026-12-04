@@ -52,6 +52,17 @@ const PRODUTOS = {
             "Preto": ["https://images.unsplash.com/photo-1542272604-787c3835535d?w=800"],
             "Bege":  ["https://images.unsplash.com/photo-1542272604-787c3835535d?w=800"]
         }
+    },
+
+    moletom: {
+        nome: "Moletom",
+        preco: 179.90,
+        descricao: "Moletom com capuz.",
+        tamanhos: ["P", "M", "G"],
+        cores: {
+            "Preto": ["https://img.lojasrenner.com.br/item/881475241/original/3.jpg", "https://img.lojasrenner.com.br/item/881475241/original/4.jpg"],
+            "Azul-Marinho":  ["https://img.lojasrenner.com.br/item/928289067/original/3.jpg", "https://img.lojasrenner.com.br/item/928289067/original/4.jpg"]
+        }
     }
 
     // EXEMPLO de produto com várias fotos por cor.
