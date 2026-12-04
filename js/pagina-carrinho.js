@@ -28,7 +28,7 @@ function desenharCarrinho() {
         linha.className = "carrinho-item";
 
         const imagem = document.createElement("img");
-        imagem.src = produto.imagem.replace("w=800", "w=300");
+        imagem.src = fotoPrincipal(produto, item.cor).replace("w=800", "w=300");
         imagem.alt = produto.nome;
 
         const detalhes = document.createElement("div");

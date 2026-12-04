@@ -26,7 +26,7 @@ function lerCarrinho() {
 
         return produto
             && produto.tamanhos.includes(item.tamanho)
-            && produto.cores.includes(item.cor)
+            && Object.hasOwn(produto.cores, item.cor)
             && Number.isInteger(item.quantidade)
             && item.quantidade >= 1;
     });

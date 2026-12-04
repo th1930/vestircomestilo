@@ -10,7 +10,7 @@ Object.keys(PRODUTOS).forEach(function (id) {
     card.className = "produto";
 
     const imagem = document.createElement("img");
-    imagem.src = produto.imagem.replace("w=800", "w=600");
+    imagem.src = fotoPrincipal(produto).replace("w=800", "w=600");
     imagem.alt = produto.nome;
 
     const titulo = document.createElement("h3");
