@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Produto | Minha Loja</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>MINHA LOJA.</h1>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="index.html#produtos">Produtos</a>
+        </nav>
+
+        <a href="index.html">Voltar</a>
+    </header>
+
+    <main class="pagina-produto">
+
+        <div class="foto-produto">
+            <img id="imagem-produto" src="" alt="Foto do produto">
+        </div>
+
+        <div class="informacoes-produto">
+
+            <p>COLEÇÃO EXCLUSIVA</p>
+
+            <h2 id="nome-produto">Produto</h2>
+
+            <h3 id="preco-produto">R$ 0,00</h3>
+
+            <p id="descricao-produto"></p>
+
+            <label for="tamanho">Escolha seu tamanho:</label>
+
+            <select id="tamanho">
+                <option value="">Selecione</option>
+                <option value="P">P</option>
+                <option value="M">M</option>
+                <option value="G">G</option>
+                <option value="GG">GG</option>
+            </select>
+
+            <label for="cor">Escolha sua cor:</label>
+
+            <select id="cor">
+                <option value="">Selecione</option>
+                <option value="Preto">Preto</option>
+                <option value="Branco">Branco</option>
+                <option value="Bege">Bege</option>
+            </select>
+
+            <button id="adicionar-carrinho">
+                Adicionar ao carrinho
+            </button>
+
+            <a href="index.html#produtos">
+                Continuar comprando
+            </a>
+
+        </div>
+
+    </main>
+
+    <script src="js/produto.js"></script>
+
+</body>
+</html>
