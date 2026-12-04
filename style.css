@@ -1,22 +1,35 @@
 
+/* CONFIGURAÇÕES GERAIS */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background-color: #f5f2ed;
     color: #222;
+    background: #fff;
 }
+
+/* CABEÇALHO */
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 25px 8%;
-    background-color: white;
+    padding: 25px 7%;
+    background: #fff;
+}
+
+header h1 {
+    font-size: 25px;
+    letter-spacing: 2px;
 }
 
 nav {
@@ -27,23 +40,150 @@ nav {
 nav a {
     text-decoration: none;
     color: #222;
+    font-size: 14px;
 }
 
-main {
-    text-align: center;
-    padding: 120px 20px;
+.carrinho {
+    text-decoration: none;
+    color: #222;
 }
 
-h2 {
-    font-size: 48px;
+/* BANNER */
+
+.banner {
+    min-height: 450px;
+    background: #e9e5df;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+}
+
+.banner-conteudo p {
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.banner-conteudo h2 {
+    font-size: 55px;
     margin-bottom: 15px;
 }
 
-button {
-    padding: 15px 30px;
-    margin-top: 25px;
-    border: none;
+.banner-conteudo span {
+    color: #555;
+}
+
+.botao {
+    display: block;
+    width: fit-content;
+    margin-top: 30px;
+    padding: 15px 25px;
     background: #222;
     color: white;
+    text-decoration: none;
+}
+
+/* SEÇÕES */
+
+.secao {
+    padding: 70px 8%;
+}
+
+.secao h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* CATEGORIAS */
+
+.categorias {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.categoria {
+    background: #e9e5df;
+    padding: 70px 20px;
+    text-align: center;
+}
+
+/* PRODUTOS */
+
+.produtos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.produto {
+    text-align: center;
+}
+
+.produto img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.produto h3 {
+    margin: 15px 0 8px;
+}
+
+.produto p {
+    margin-bottom: 15px;
+}
+
+.produto button {
+    padding: 12px 25px;
+    background: #222;
+    color: white;
+    border: none;
     cursor: pointer;
+}
+
+/* SOBRE */
+
+.sobre {
+    text-align: center;
+    padding: 80px 20px;
+    background: #e9e5df;
+}
+
+.sobre p {
+    margin-top: 15px;
+}
+
+/* RODAPÉ */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #222;
+    color: white;
+}
+
+/* CELULARES */
+
+@media (max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .banner-conteudo h2 {
+        font-size: 36px;
+    }
+
+    .categorias,
+    .produtos {
+        grid-template-columns: 1fr;
+    }
+
 }
