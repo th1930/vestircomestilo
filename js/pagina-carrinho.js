@@ -1,0 +1,118 @@
+// Página do carrinho: lista os itens, quantidades e total.
+
+const areaCarrinho = document.getElementById("area-carrinho");
+
+function desenharCarrinho() {
+    const itens = lerCarrinho();
+
+    areaCarrinho.innerHTML = "";
+
+    // Carrinho vazio
+    if (itens.length === 0) {
+        areaCarrinho.innerHTML =
+            "<div class=\"carrinho-vazio\">" +
+            "<h3>Seu carrinho está vazio.</h3>" +
+            "<p>Escolha uma peça para começar.</p>" +
+            "<a class=\"botao\" href=\"index.html#produtos\">Ver produtos</a>" +
+            "</div>";
+        return;
+    }
+
+    const lista = document.createElement("div");
+    lista.className = "carrinho-lista";
+
+    itens.forEach(function (item, posicao) {
+        const produto = PRODUTOS[item.id];
+
+        const linha = document.createElement("div");
+        linha.className = "carrinho-item";
+
+        const imagem = document.createElement("img");
+        imagem.src = produto.imagem.replace("w=800", "w=300");
+        imagem.alt = produto.nome;
+
+        const detalhes = document.createElement("div");
+        detalhes.className = "carrinho-detalhes";
+
+        const nome = document.createElement("h3");
+        nome.textContent = produto.nome;
+
+        const variacao = document.createElement("p");
+        variacao.textContent = "Tamanho: " + item.tamanho + " | Cor: " + item.cor;
+
+        const unitario = document.createElement("p");
+        unitario.textContent = formatarPreco(produto.preco) + " cada";
+
+        const remover = document.createElement("button");
+        remover.type = "button";
+        remover.className = "botao-link";
+        remover.textContent = "Remover";
+        remover.addEventListener("click", function () {
+            removerItem(posicao);
+            desenharCarrinho();
+        });
+
+        detalhes.append(nome, variacao, unitario, remover);
+
+        // Controles de quantidade
+        const quantidade = document.createElement("div");
+        quantidade.className = "carrinho-quantidade";
+
+        const menos = document.createElement("button");
+        menos.type = "button";
+        menos.textContent = "−";
+        menos.setAttribute("aria-label", "Diminuir quantidade de " + produto.nome);
+        menos.addEventListener("click", function () {
+            alterarQuantidade(posicao, -1);
+            desenharCarrinho();
+        });
+
+        const numero = document.createElement("span");
+        numero.textContent = item.quantidade;
+
+        const mais = document.createElement("button");
+        mais.type = "button";
+        mais.textContent = "+";
+        mais.setAttribute("aria-label", "Aumentar quantidade de " + produto.nome);
+        mais.addEventListener("click", function () {
+            alterarQuantidade(posicao, 1);
+            desenharCarrinho();
+        });
+
+        quantidade.append(menos, numero, mais);
+
+        const subtotal = document.createElement("strong");
+        subtotal.className = "carrinho-subtotal";
+        subtotal.textContent = formatarPreco(produto.preco * item.quantidade);
+
+        linha.append(imagem, detalhes, quantidade, subtotal);
+        lista.appendChild(linha);
+    });
+
+    // Resumo com o total
+    const resumo = document.createElement("div");
+    resumo.className = "carrinho-resumo";
+
+    const total = document.createElement("h3");
+    total.textContent = "Total: " + formatarPreco(totalDoCarrinho());
+
+    const finalizar = document.createElement("button");
+    finalizar.type = "button";
+    finalizar.className = "botao-principal";
+    finalizar.textContent = "Finalizar compra";
+
+    const aviso = document.createElement("p");
+    aviso.className = "mensagem";
+    aviso.hidden = true;
+
+    finalizar.addEventListener("click", function () {
+        aviso.hidden = false;
+        aviso.textContent = "O pagamento será o próximo passo do site.";
+    });
+
+    resumo.append(total, finalizar, aviso);
+
+    areaCarrinho.append(lista, resumo);
+}
+
+desenharCarrinho();
