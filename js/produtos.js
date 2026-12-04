@@ -32,7 +32,16 @@ const PRODUTOS = {
         imagem: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=800",
         tamanhos: ["P", "M", "G", "GG"],
         cores: ["Preto", "Bege"]
-    }
+    },
+
+    moletom: {
+        nome: "Moletom",
+        preco: 120.90,
+        descricao: "Moletom poliéster com capuz",
+        imagem: "https://img.lojasrenner.com.br/item/881475241/original/3.jpg",
+        tamanhos:["P", "M", "G"],
+        cores: ["Preto"]
+    },
 
 };
 
