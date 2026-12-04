@@ -41,6 +41,15 @@ const PRODUTOS = {
         imagem: "img/moletom.jpg",
         tamanhos: ["M", "G", "GG"],
         cores: ["Preto", "Cinza"]
+    },
+
+    jaqueta: {
+        nome: "Jaqueta",
+        preco: 149.90,
+        descricao: "Jaqueta estilosa, moda para o inverno.",
+        imagem: "img/jaqueta.jpeg",
+        tamanhos: ["P", "M", "G"],
+        cores: ["Único"]
     }
 
 };
