@@ -3,7 +3,7 @@
 // =====================================================
 
 // WhatsApp que recebe os pedidos: 55 + DDD + número, só números
-const WHATSAPP = "5511999999999";
+const WHATSAPP = "5511947170637";
 
 // Categorias (o "id" é usado nos produtos e no link do catálogo)
 const CATEGORIAS = [
