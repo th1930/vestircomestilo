@@ -4,95 +4,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Minha Loja: moda e estilo para todos os dias.">
-
-    <title>Minha Loja | Moda e Estilo</title>
-
+    <meta name="description" content="Minha Loja: moda feminina para todos os dias.">
+    <title>Minha Loja | Moda Feminina</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- CABEÇALHO -->
-    <header>
-        <h1>MINHA LOJA.</h1>
+    <div id="cabecalho"></div>
 
-        <nav>
-            <a href="index.html">Início</a>
-            <a href="#categorias">Categorias</a>
-            <a href="#produtos">Produtos</a>
-            <a href="#sobre">Sobre</a>
-        </nav>
-
-        <a href="carrinho.html" class="carrinho">
-            Carrinho (<span class="contador-carrinho">0</span>)
-        </a>
-    </header>
-
-    <!-- BANNER PRINCIPAL -->
     <section class="banner">
-
         <div class="banner-conteudo">
             <p>NOVA COLEÇÃO</p>
-
             <h2>Vista sua identidade.</h2>
-
-            <span>
-                Descubra peças que combinam com você.
-            </span>
-
-            <a href="#produtos" class="botao">
-                Explorar coleção
-            </a>
+            <span>Descubra peças que combinam com você.</span>
+            <a href="catalogo.html" class="botao">Explorar coleção</a>
         </div>
-
     </section>
 
-    <!-- CATEGORIAS -->
-    <section id="categorias" class="secao">
-
+    <section class="secao">
         <h2>Explore nossas categorias</h2>
-
-        <div class="categorias">
-
-            <div class="categoria">
-                <h3>Masculino</h3>
-            </div>
-
-            <div class="categoria">
-                <h3>Feminino</h3>
-            </div>
-
-            <div class="categoria">
-                <h3>Acessórios</h3>
-            </div>
-
-        </div>
-
+        <div class="categorias" id="lista-categorias"></div>
     </section>
 
-    <!-- PRODUTOS (preenchidos pelo js/home.js) -->
-    <section id="produtos" class="secao">
-
+    <section class="secao">
         <h2>Produtos em destaque</h2>
-
         <div class="produtos" id="lista-produtos"></div>
-
+        <p class="destaque-link"><a href="catalogo.html" class="produto-link">Ver todos os produtos</a></p>
     </section>
 
-    <!-- SOBRE -->
-    <section id="sobre" class="sobre">
+    <section class="sobre">
         <h2>Mais que roupas. Uma identidade.</h2>
         <p>Vista-se do seu jeito.</p>
+        <p><a href="sobre.html">Conheça a loja</a></p>
     </section>
 
-    <!-- RODAPÉ -->
-    <footer>
-        <p>© 2026 Minha Loja. Todos os direitos reservados.</p>
-    </footer>
+    <div id="rodape"></div>
 
-    <!-- A ordem importa: produtos, depois carrinho, depois a página -->
     <script src="js/produtos.js"></script>
+    <script src="js/layout.js"></script>
     <script src="js/carrinho.js"></script>
     <script src="js/home.js"></script>
 

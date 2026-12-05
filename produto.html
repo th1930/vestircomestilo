@@ -4,77 +4,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="description" content="Minha Loja: moda feminina para todos os dias.">
     <title>Produto | Minha Loja</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>MINHA LOJA.</h1>
-
-        <nav>
-            <a href="index.html">Início</a>
-            <a href="index.html#produtos">Produtos</a>
-        </nav>
-
-        <a href="carrinho.html" class="carrinho">
-            Carrinho (<span class="contador-carrinho">0</span>)
-        </a>
-    </header>
+    <div id="cabecalho"></div>
 
     <main class="pagina-produto">
 
         <div class="foto-produto">
             <img id="imagem-produto" src="" alt="Foto do produto">
-
-            <!-- Miniaturas: preenchidas pelo js/produto.js -->
             <div id="miniaturas" class="miniaturas" hidden></div>
         </div>
 
         <div class="informacoes-produto">
-
             <p>COLEÇÃO EXCLUSIVA</p>
-
             <h2 id="nome-produto">Produto</h2>
-
             <h3 id="preco-produto">R$ 0,00</h3>
-
             <p id="descricao-produto"></p>
 
             <label for="tamanho">Escolha seu tamanho:</label>
+            <select id="tamanho"><option value="">Selecione</option></select>
 
-            <select id="tamanho">
-                <option value="">Selecione</option>
-            </select>
+            <details class="medidas">
+                <summary>Tabela de medidas (cm)</summary>
+                <table>
+                    <tr><th>Tam.</th><th>Busto</th><th>Cintura</th><th>Quadril</th></tr>
+                    <tr><td>P</td><td>84-88</td><td>64-68</td><td>90-94</td></tr>
+                    <tr><td>M</td><td>90-94</td><td>70-74</td><td>96-100</td></tr>
+                    <tr><td>G</td><td>96-100</td><td>76-80</td><td>102-106</td></tr>
+                    <tr><td>GG</td><td>102-106</td><td>82-86</td><td>108-112</td></tr>
+                </table>
+            </details>
 
             <label for="cor">Escolha sua cor:</label>
+            <select id="cor"><option value="">Selecione</option></select>
 
-            <select id="cor">
-                <option value="">Selecione</option>
-            </select>
-
-            <button id="adicionar-carrinho" type="button">
-                Adicionar ao carrinho
-            </button>
-
+            <button id="adicionar-carrinho" type="button">Adicionar ao carrinho</button>
             <p id="mensagem" class="mensagem" hidden></p>
-
-            <a href="index.html#produtos">
-                Continuar comprando
-            </a>
-
+            <a href="catalogo.html">Continuar comprando</a>
         </div>
 
     </main>
 
-    <footer>
-        <p>© 2026 Minha Loja. Todos os direitos reservados.</p>
-    </footer>
+    <div id="rodape"></div>
 
     <script src="js/produtos.js"></script>
+    <script src="js/layout.js"></script>
     <script src="js/carrinho.js"></script>
     <script src="js/produto.js"></script>
 
