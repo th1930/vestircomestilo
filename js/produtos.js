@@ -1,109 +1,121 @@
 // =====================================================
-// PRODUTOS DA LOJA
-//
-// Cada cor tem a sua própria lista de fotos:
-//
-//   cores: {
-//       "Preto": ["img/foto-1.jpg", "img/foto-2.jpg"],
-//       "Cinza": ["img/foto-3.jpg"]
-//   }
-//
-// - A primeira foto da lista é a principal.
-// - Se a cor tiver mais de uma foto, aparecem miniaturas.
-// - Se tiver só uma foto, pode escrever sem colchetes:
-//       "Cinza": "img/foto-3.jpg"
-// - A primeira cor da lista é a que aparece antes do
-//   cliente escolher.
-// - O preço é um número (89.9), não texto.
+// CONFIGURAÇÕES E PRODUTOS DA LOJA
 // =====================================================
 
+// WhatsApp que recebe os pedidos: 55 + DDD + número, só números
+const WHATSAPP = "5511999999999";
+
+// Categorias (o "id" é usado nos produtos e no link do catálogo)
+const CATEGORIAS = [
+    { id: "vestidos",   nome: "Vestidos" },
+    { id: "blusas",     nome: "Blusas" },
+    { id: "calcas",     nome: "Calças" },
+    { id: "acessorios", nome: "Acessórios" }
+];
+
+// Cada cor tem a sua lista de fotos (a primeira é a principal).
+// Troque "img/sem-foto.svg" pelas suas fotos, ex.: "img/vestido-preto-1.jpg"
+// Preço é número (89.9). A chave (vestido-midi) não leva espaço nem acento.
 const PRODUTOS = {
 
-    camiseta: {
-        nome: "Camiseta Essential",
-        preco: 89.9,
-        descricao: "Camiseta básica, confortável e versátil.",
-        tamanhos: ["P", "M", "G", "GG"],
-        // TROQUE pelas fotos reais de cada cor
-        cores: {
-            "Branco": ["https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800"],
-            "Preto":  ["https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800"],
-            "Bege":   ["https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800"]
-        }
-    },
-
-    jaqueta: {
-        nome: "Jaqueta Premium",
+    "vestido-midi": {
+        nome: "Vestido Midi Elegance",
+        categoria: "vestidos",
         preco: 189.9,
-        descricao: "Jaqueta moderna para completar seu estilo.",
+        descricao: "Vestido midi fluido, perfeito do trabalho ao jantar.",
         tamanhos: ["P", "M", "G", "GG"],
-        cores: {
-            "Preto": ["https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800"],
-            "Bege":  ["https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800"]
-        }
+        cores: { "Preto": ["img/sem-foto.svg"], "Verde": ["img/sem-foto.svg"] }
     },
 
-    calca: {
-        nome: "Calça Jeans",
-        preco: 149.9,
-        descricao: "Calça jeans para diferentes ocasiões.",
-        tamanhos: ["P", "M", "G", "GG"],
-        cores: {
-            "Preto": ["https://images.unsplash.com/photo-1542272604-787c3835535d?w=800"],
-            "Bege":  ["https://images.unsplash.com/photo-1542272604-787c3835535d?w=800"]
-        }
-    },
-
-    moletom: {
-        nome: "Moletom",
-        preco: 179.90,
-        descricao: "Moletom com capuz.",
+    "vestido-floral": {
+        nome: "Vestido Floral Verão",
+        categoria: "vestidos",
+        preco: 169.9,
+        descricao: "Vestido leve com estampa floral e tecido fresquinho.",
         tamanhos: ["P", "M", "G"],
-        cores: {
-            "Preto": ["https://img.lojasrenner.com.br/item/881475241/original/3.jpg", "https://img.lojasrenner.com.br/item/881475241/original/4.jpg"],
-            "Azul-Marinho":  ["https://img.lojasrenner.com.br/item/928289067/original/3.jpg", "https://img.lojasrenner.com.br/item/928289067/original/4.jpg"]
-        }
-    }
+        cores: { "Floral rosa": ["img/sem-foto.svg"], "Floral azul": ["img/sem-foto.svg"] }
+    },
 
-    // EXEMPLO de produto com várias fotos por cor.
-    // Tire as barras // e coloque a vírgula depois do bloco da calça.
-    //
-    // ,moletom: {
-    //     nome: "Moletom Canguru",
-    //     preco: 129.9,
-    //     descricao: "Moletom macio, ideal para os dias frios.",
-    //     tamanhos: ["M", "G", "GG"],
-    //     cores: {
-    //         "Preto": ["img/moletom-preto-frente.jpg", "img/moletom-preto-costas.jpg"],
-    //         "Cinza": ["img/moletom-cinza-frente.jpg", "img/moletom-cinza-costas.jpg", "img/moletom-cinza-detalhe.jpg"]
-    //     }
-    // }
+    "blusa-cropped": {
+        nome: "Blusa Cropped Básica",
+        categoria: "blusas",
+        preco: 59.9,
+        descricao: "Cropped de algodão, combina com tudo.",
+        tamanhos: ["P", "M", "G", "GG"],
+        cores: { "Branco": ["img/sem-foto.svg"], "Preto": ["img/sem-foto.svg"], "Bege": ["img/sem-foto.svg"] }
+    },
+
+    "camisa-linho": {
+        nome: "Camisa de Linho",
+        categoria: "blusas",
+        preco: 139.9,
+        descricao: "Camisa de linho com caimento solto e confortável.",
+        tamanhos: ["P", "M", "G", "GG"],
+        cores: { "Branco": ["img/sem-foto.svg"], "Bege": ["img/sem-foto.svg"] }
+    },
+
+    "calca-alfaiataria": {
+        nome: "Calça Alfaiataria",
+        categoria: "calcas",
+        preco: 179.9,
+        descricao: "Calça de cintura alta e corte reto, super versátil.",
+        tamanhos: ["P", "M", "G", "GG"],
+        cores: { "Preto": ["img/sem-foto.svg"], "Bege": ["img/sem-foto.svg"] }
+    },
+
+    "bolsa-tiracolo": {
+        nome: "Bolsa Tiracolo",
+        categoria: "acessorios",
+        preco: 99.9,
+        descricao: "Bolsa compacta com alça ajustável.",
+        tamanhos: ["Único"],
+        cores: { "Caramelo": ["img/sem-foto.svg"], "Preto": ["img/sem-foto.svg"] }
+    }
 
 };
 
 // Transforma 89.9 em "R$ 89,90"
 function formatarPreco(valor) {
-    return valor.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
+    return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
-// Lista com os nomes das cores do produto
 function nomesDasCores(produto) {
     return Object.keys(produto.cores);
 }
 
-// Lista de fotos de uma cor. Se a cor não for informada
-// (ou não existir), usa a primeira cor do produto.
+// Fotos de uma cor (sem cor ou cor inexistente = primeira cor)
 function fotosDaCor(produto, cor) {
     const nome = Object.hasOwn(produto.cores, cor) ? cor : nomesDasCores(produto)[0];
     const fotos = produto.cores[nome];
-
     return Array.isArray(fotos) ? fotos : [fotos];
 }
 
-// Primeira foto de uma cor
 function fotoPrincipal(produto, cor) {
     return fotosDaCor(produto, cor)[0];
+}
+
+// Monta o card de um produto (usado na home e no catálogo)
+function criarCard(id) {
+    const produto = PRODUTOS[id];
+
+    const card = document.createElement("article");
+    card.className = "produto";
+
+    const imagem = document.createElement("img");
+    imagem.src = fotoPrincipal(produto).replace("w=800", "w=600");
+    imagem.alt = produto.nome;
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = produto.nome;
+
+    const preco = document.createElement("p");
+    preco.textContent = formatarPreco(produto.preco);
+
+    const link = document.createElement("a");
+    link.className = "produto-link";
+    link.href = "produto.html?produto=" + encodeURIComponent(id);
+    link.textContent = "Ver produto";
+
+    card.append(imagem, titulo, preco, link);
+    return card;
 }

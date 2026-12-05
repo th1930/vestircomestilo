@@ -96,21 +96,53 @@ function desenharCarrinho() {
     const total = document.createElement("h3");
     total.textContent = "Total: " + formatarPreco(totalDoCarrinho());
 
+    const dados = document.createElement("div");
+    dados.className = "form-pedido";
+    dados.innerHTML =
+        "<label for=\"cliente-nome\">Seu nome</label>" +
+        "<input id=\"cliente-nome\" type=\"text\" autocomplete=\"name\">" +
+        "<label for=\"cliente-endereco\">Endereço de entrega (rua, número, bairro, cidade)</label>" +
+        "<input id=\"cliente-endereco\" type=\"text\" autocomplete=\"street-address\">" +
+        "<label for=\"cliente-pagamento\">Forma de pagamento</label>" +
+        "<select id=\"cliente-pagamento\"><option>Pix</option><option>Cartão de crédito</option><option>A combinar</option></select>";
+
     const finalizar = document.createElement("button");
     finalizar.type = "button";
     finalizar.className = "botao-principal";
-    finalizar.textContent = "Finalizar compra";
+    finalizar.textContent = "Enviar pedido pelo WhatsApp";
 
     const aviso = document.createElement("p");
-    aviso.className = "mensagem";
+    aviso.className = "mensagem erro";
     aviso.hidden = true;
 
     finalizar.addEventListener("click", function () {
-        aviso.hidden = false;
-        aviso.textContent = "O pagamento será o próximo passo do site.";
+        const nome = document.getElementById("cliente-nome").value.trim();
+        const endereco = document.getElementById("cliente-endereco").value.trim();
+        const pagamento = document.getElementById("cliente-pagamento").value;
+
+        if (!nome || !endereco) {
+            aviso.hidden = false;
+            aviso.textContent = "Preencha seu nome e o endereço de entrega.";
+            return;
+        }
+
+        aviso.hidden = true;
+
+        let texto = "Olá! Quero fazer um pedido:\n\n";
+
+        lerCarrinho().forEach(function (item) {
+            const p = PRODUTOS[item.id];
+            texto += "• " + item.quantidade + "x " + p.nome + " (" + item.tamanho + ", " + item.cor + ") - " +
+                formatarPreco(p.preco * item.quantidade) + "\n";
+        });
+
+        texto += "\nTotal: " + formatarPreco(totalDoCarrinho()) +
+            "\nNome: " + nome + "\nEndereço: " + endereco + "\nPagamento: " + pagamento;
+
+        window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
     });
 
-    resumo.append(total, finalizar, aviso);
+    resumo.append(total, dados, finalizar, aviso);
 
     areaCarrinho.append(lista, resumo);
 }

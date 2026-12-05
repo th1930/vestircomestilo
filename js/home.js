@@ -1,29 +1,19 @@
-// Desenha os cards de produto na página inicial,
-// usando os dados de produtos.js (nada de repetir preço no HTML).
+// Home: categorias clicáveis e 3 primeiros produtos em destaque.
 
-const listaProdutos = document.getElementById("lista-produtos");
+const gradeCategorias = document.getElementById("lista-categorias");
 
-Object.keys(PRODUTOS).forEach(function (id) {
-    const produto = PRODUTOS[id];
-
-    const card = document.createElement("article");
-    card.className = "produto";
-
-    const imagem = document.createElement("img");
-    imagem.src = fotoPrincipal(produto).replace("w=800", "w=600");
-    imagem.alt = produto.nome;
+CATEGORIAS.forEach(function (categoria) {
+    const link = document.createElement("a");
+    link.className = "categoria";
+    link.href = "catalogo.html?categoria=" + encodeURIComponent(categoria.id);
 
     const titulo = document.createElement("h3");
-    titulo.textContent = produto.nome;
+    titulo.textContent = categoria.nome;
 
-    const preco = document.createElement("p");
-    preco.textContent = formatarPreco(produto.preco);
+    link.appendChild(titulo);
+    gradeCategorias.appendChild(link);
+});
 
-    const link = document.createElement("a");
-    link.className = "produto-link";
-    link.href = "produto.html?produto=" + encodeURIComponent(id);
-    link.textContent = "Ver produto";
-
-    card.append(imagem, titulo, preco, link);
-    listaProdutos.appendChild(card);
+Object.keys(PRODUTOS).slice(0, 3).forEach(function (id) {
+    document.getElementById("lista-produtos").appendChild(criarCard(id));
 });
