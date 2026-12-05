@@ -32,5 +32,5 @@ document.getElementById("rodape").innerHTML =
 // Links com data-whatsapp abrem a conversa da loja
 document.querySelectorAll("[data-whatsapp]").forEach(function (a) {
     a.href = "https://wa.me/" + WHATSAPP + "?text=" +
-        encodeURIComponent("Olá! Vim pelo site da Minha Loja.");
+        encodeURIComponent("Olá! Vim pelo site Vestir com Estilo.");
 });
